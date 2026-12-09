@@ -497,39 +497,194 @@
     return 'almost ' + word(n + 1);
   }
   const SHORT = { 'Housing, Water, Electricity & Fuels': 'Housing, water & fuel', 'Furnishings & Household Equip.': 'Furniture & household items', 'Alcoholic Bev. & Tobacco': 'Alcohol & tobacco', 'Communication': 'Phone & internet', 'Misc. Goods & Services': 'Other goods & services', 'Food & Non-Alcoholic Bev.': 'Food' };
+  // Price race: every group's cost of a Dec 2016 "100 Birr" basket, month by month.
+  const groupMonths = () => [...new Set(calcRows('groups').rows.map((r) => r.month))].sort();
+  function groupMonth() {
+    const ms = groupMonths();
+    if (!ms.length) return null;
+    if (S.groupIdx == null || S.groupIdx < 0 || S.groupIdx > ms.length - 1) S.groupIdx = ms.length - 1;
+    return ms[S.groupIdx];
+  }
+  const redrawGroupRace = () => ['groups-simple', 'group-slider', 'group-month'].forEach((n) => dash.draw(n));
+  dash.draw('group-slider', (el) => {
+    const ms = groupMonths();
+    el.disabled = !ms.length;
+    if (!ms.length) return;
+    groupMonth();
+    el.min = 0; el.max = ms.length - 1; el.step = 1; el.value = S.groupIdx;
+    el.oninput = () => { S.groupIdx = Number(el.value); dash.draw('groups-simple'); dash.draw('group-month'); };
+  });
+  dash.draw('group-month', (el) => { const m = groupMonth(); el.textContent = m ? C.fmtMonth(C.P(m)) : '—'; });
+
+  const ROW_H = 36, AXIS_H = 26, SPAN = 86;
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const signed = (v) => (v >= 0 ? '+' : '') + f1(v) + '%';
+  function gsSeries() {
+    const by = new Map();
+    calcRows('groups').rows.forEach((r) => {
+      const v = C.num(r.index);
+      if (r.group === 'Non-Food' || v == null) return;
+      if (!by.has(r.group)) by.set(r.group, []);
+      by.get(r.group).push({ m: r.month, date: C.P(r.month), v });
+    });
+    return [...by].map(([g, pts]) => ({
+      g, avg: g === 'General', food: g === 'Food & Non-Alcoholic Bev.',
+      name: g === 'General' ? 'All spending (average)' : SHORT[g] || g,
+      pts: pts.sort((a, b) => a.date - b.date),
+    }));
+  }
+  const valAt = (s, m) => { const p = s && s.pts.find((q) => q.m === m); return p ? p.v : null; };
+
+  function drawSpark(fig, s, avg, cur) {
+    const W = fig.clientWidth || 260, H = fig.clientHeight || 110, B = H - 18;
+    const pts = s.pts, both = avg && !s.avg ? pts.concat(avg.pts) : pts;
+    const svg = d3.select(fig).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', `${s.name} cost index from ${C.fmtMonth(pts[0].date)} to ${C.fmtMonth(pts[pts.length - 1].date)}. Drag across to change the month.`);
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.date)).range([5, W - 5]);
+    const y = d3.scaleLinear().domain([Math.min(100, d3.min(both, (p) => p.v)), d3.max(both, (p) => p.v)]).nice().range([B, 8]);
+    const line = d3.line().x((p) => x(p.date)).y((p) => y(p.v)).curve(d3.curveMonotoneX);
+    svg.append('path').attr('class', 'gs-sp-area').attr('d', d3.area().x((p) => x(p.date)).y0(B).y1((p) => y(p.v)).curve(d3.curveMonotoneX)(pts));
+    if (avg && !s.avg) svg.append('path').attr('class', 'gs-sp-avg').attr('d', line(avg.pts));
+    svg.append('path').attr('class', 'gs-sp-line').attr('d', line(pts));
+    const cp = pts.find((p) => p.m === cur);
+    if (cp) {
+      svg.append('line').attr('class', 'gs-sp-cur').attr('x1', x(cp.date)).attr('x2', x(cp.date)).attr('y1', 4).attr('y2', B);
+      svg.append('circle').attr('class', 'gs-sp-dot').attr('cx', x(cp.date)).attr('cy', y(cp.v)).attr('r', 5);
+    }
+    svg.append('text').attr('class', 'gs-sp-lab').attr('x', 5).attr('y', H - 3).text(C.fmtMonth(pts[0].date));
+    svg.append('text').attr('class', 'gs-sp-lab').attr('x', W - 5).attr('y', H - 3).attr('text-anchor', 'end').text(C.fmtMonth(pts[pts.length - 1].date));
+    const dates = pts.map((p) => p.date), ms = groupMonths();
+    svg.on('pointermove pointerdown', (ev) => {
+      const i = d3.bisectCenter(dates, x.invert(d3.pointer(ev)[0]));
+      const gi = ms.indexOf(pts[i].m);
+      if (gi >= 0 && gi !== S.groupIdx) { S.groupIdx = gi; redrawGroupRace(); }
+    });
+  }
+
+  function gsDetail(el) {
+    const ui = el._gs;
+    if (!ui || !ui.data) return;
+    const { rows, cur, ser, avgRow } = ui.data;
+    const d = rows.find((x) => x.g === (S.groupHover || S.groupSel));
+    if (!d) return;
+    const items = rows.filter((x) => !x.avg);
+    const D = ui.detail;
+    D.replaceChildren();
+    D.className = 'gs-detail' + (d.food ? ' is-food' : '') + (d.avg ? ' is-avg' : '');
+    const preview = S.groupHover && S.groupHover !== S.groupSel;
+    D.append(mk('p', 'gs-kicker', preview ? 'Previewing · click to keep' : 'Selected group'), mk('h3', 'gs-title', d.name));
+    const big = mk('div', 'gs-big');
+    big.append(mk('span', 'gs-from', '100'), mk('span', 'gs-arrow', '→'), mk('strong', null, String(Math.round(d.v))), mk('span', 'gs-unit', 'Birr'));
+    D.append(big, mk('p', 'gs-say', `What cost 100 Birr in December 2016 cost about ${Math.round(d.v)} Birr in ${C.fmtMonth(C.P(cur))}: ${riseWords(d.v / 100)}.`));
+    const facts = mk('dl', 'gs-facts');
+    const fact = (k, v) => { const w = mk('div'); w.append(mk('dt', null, k), mk('dd', null, v)); facts.append(w); };
+    fact('Past year', d.y ? signed((d.v / d.y - 1) * 100) : '—');
+    fact('Vs average', !d.avg && avgRow ? signed((d.v / avgRow.v - 1) * 100) : '—');
+    fact('Rank', d.avg ? '—' : `${items.indexOf(d) + 1} of ${items.length}`);
+    D.append(facts);
+    const fig = mk('div', 'gs-spark');
+    D.append(fig);
+    drawSpark(fig, ser.find((s) => s.g === d.g), ser.find((s) => s.avg), cur);
+    const leg = mk('p', 'gs-legend');
+    leg.append(mk('i', 'gs-k-line'), document.createTextNode(d.avg ? 'All spending' : 'This group'));
+    if (!d.avg) leg.append(mk('i', 'gs-k-avg'), document.createTextNode('Average'));
+    leg.append(mk('span', 'gs-hint', 'Drag across the chart to change the month'));
+    D.append(leg);
+    const go = mk('button', 'gs-go', d.avg || d.food ? 'See all groups over time →' : 'See it over time →');
+    go.type = 'button';
+    go.onclick = () => {
+      if (!d.avg && !d.food && !S.picks.includes(d.g)) {
+        if (S.picks.length >= SLOTS.length) { const drop = S.picks.shift(); delete S.pickSlot[drop]; }
+        S.picks.push(d.g); slotOf(d.g);
+      }
+      const b = document.querySelector('.cpi-seg[data-group="groupMode"] button[data-val="index"]');
+      if (b) b.click();
+    };
+    D.append(go);
+  }
+
   dash.draw('groups-simple', (el) => {
     el.hidden = S.groupMode !== 'simple';
+    const pl = document.getElementById('group-player');
+    if (pl) pl.hidden = el.hidden;
     if (el.hidden) return;
-    const all = calcRows('groups').rows;
-    if (!all.length) return;
-    const last = all.reduce((m, r) => (r.month > m ? r.month : m), all[0].month);
-    const rows = all.filter((r) => r.month === last && r.group !== 'Non-Food' && C.num(r.index) != null)
-      .map((r) => ({ g: r.group, avg: r.group === 'General', name: r.group === 'General' ? 'All spending (average)' : SHORT[r.group] || r.group, r: C.num(r.index) / 100 }))
-      .sort((a, b) => b.r - a.r);
-    const max = d3.max(rows, (d) => d.r);
+    const ser = gsSeries();
+    if (!ser.length) return;
+    const ms = groupMonths(), cur = groupMonth();
+    const prevYear = ms[ms.indexOf(cur) - 12];
+    const gmax = d3.max(ser, (s) => d3.max(s.pts, (p) => p.v));
+    const rows = ser.map((s) => ({ ...s, v: valAt(s, cur), y: prevYear ? valAt(s, prevYear) : null }))
+      .filter((s) => s.v != null).sort((a, b) => b.v - a.v);
     const items = rows.filter((d) => !d.avg);
-    const top = items[0], low = items[items.length - 1];
     const avgRow = rows.find((d) => d.avg);
-    el.replaceChildren();
-    const lead = document.createElement('p');
-    lead.className = 'cpi-simple-lead';
-    lead.textContent = `From December 2016 to ${C.fmtMonth(C.P(last))}, prices on average ${avgRow ? riseWords(avgRow.r) : 'rose'}. ${top.name} rose the most (${riseWords(top.r)}); ${low.name.toLowerCase()} rose the least (${riseWords(low.r)}).`;
-    el.appendChild(lead);
-    const list = document.createElement('ol');
-    list.className = 'cpi-simple-list';
-    rows.forEach((d) => {
-      const li = document.createElement('li');
-      if (d.avg) li.className = 'is-avg';
-      li.title = `Something that cost 100 Birr in December 2016 cost about ${Math.round(d.r * 100)} Birr in ${C.fmtMonth(C.P(last))}.`;
-      const name = document.createElement('span'); name.className = 'cpi-simple-name'; name.textContent = d.name;
-      const track = document.createElement('span'); track.className = 'cpi-simple-track';
-      const bar = document.createElement('span'); bar.className = 'cpi-simple-bar'; bar.style.width = (d.r / max * 100).toFixed(1) + '%';
-      track.appendChild(bar);
-      const words = document.createElement('span'); words.className = 'cpi-simple-words'; words.textContent = riseWords(d.r);
-      li.append(name, track, words);
-      list.appendChild(li);
+    if (!items.length) return;
+    if (!S.groupSel || !rows.some((d) => d.g === S.groupSel)) S.groupSel = items[0].g;
+
+    let ui = el._gs;
+    if (!ui) {
+      el.replaceChildren();
+      ui = el._gs = { rows: new Map() };
+      ui.lead = mk('p', 'cpi-simple-lead');
+      const grid = mk('div', 'gs');
+      ui.board = mk('div', 'gs-board');
+      const axis = mk('div', 'gs-axis');
+      const at = mk('span', 'gs-track');
+      ui.baseLab = mk('span', 'gs-axlab', '100 Birr = Dec 2016 price');
+      ui.avgLab = mk('span', 'gs-axlab gs-axlab--avg', 'average');
+      at.append(ui.baseLab, ui.avgLab);
+      axis.append(mk('span'), mk('span'), at, mk('span'));
+      axis.setAttribute('aria-hidden', 'true');
+      ui.board.append(axis);
+      ui.board.addEventListener('pointerleave', () => { S.groupHover = null; gsDetail(el); });
+      ui.detail = mk('aside', 'gs-detail');
+      ui.detail.setAttribute('aria-live', 'polite');
+      grid.append(ui.board, ui.detail);
+      el.append(ui.lead, grid);
+    }
+    const pos = (v) => (v / gmax) * SPAN;
+    ui.board.style.height = AXIS_H + rows.length * ROW_H + 'px';
+    ui.board.style.setProperty('--base', pos(100) + '%');
+    ui.board.style.setProperty('--avg', avgRow ? pos(avgRow.v) + '%' : '-10%');
+    ui.baseLab.style.left = pos(100) + '%';
+    ui.avgLab.style.left = avgRow ? pos(avgRow.v) + '%' : '-999px';
+    const month = C.fmtMonth(C.P(cur));
+    const seen = new Set();
+    rows.forEach((d, i) => {
+      seen.add(d.g);
+      let r = ui.rows.get(d.g);
+      if (!r) {
+        const b = mk('button', 'gs-row' + (d.avg ? ' is-avg' : '') + (d.food ? ' is-food' : ''));
+        b.type = 'button';
+        r = { b, rank: mk('span', 'gs-rank'), bar: mk('span', 'gs-bar'), val: mk('span', 'gs-val'), words: mk('span', 'gs-words') };
+        const track = mk('span', 'gs-track');
+        track.append(r.bar, r.val);
+        b.append(r.rank, mk('span', 'gs-name', d.name), track, r.words);
+        const g = d.g;
+        const peek = () => { S.groupHover = g; gsDetail(el); };
+        b.addEventListener('pointerenter', peek);
+        b.addEventListener('focus', peek);
+        b.addEventListener('blur', () => { S.groupHover = null; gsDetail(el); });
+        b.addEventListener('click', () => { S.groupSel = g; S.groupHover = null; dash.draw('groups-simple'); });
+        ui.board.appendChild(b);
+        ui.rows.set(g, r);
+      }
+      r.b.hidden = false;
+      r.b.style.transform = `translateY(${AXIS_H + i * ROW_H}px)`;
+      r.rank.textContent = d.avg ? '' : String(items.indexOf(d) + 1);
+      r.bar.style.width = pos(d.v) + '%';
+      r.val.style.left = `calc(${pos(d.v)}% + 8px)`;
+      r.val.textContent = Math.round(d.v) + ' Birr';
+      r.words.textContent = riseWords(d.v / 100);
+      const sel = d.g === S.groupSel;
+      r.b.classList.toggle('is-sel', sel);
+      r.b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+      r.b.setAttribute('aria-label', `${d.name}: ${Math.round(d.v)} Birr in ${month} for what cost 100 Birr in December 2016, ${riseWords(d.v / 100)}`);
     });
-    el.appendChild(list);
+    ui.rows.forEach((r, g) => { if (!seen.has(g)) r.b.hidden = true; });
+    const top = items[0], low = items[items.length - 1];
+    ui.lead.textContent = `By ${month}, something that cost 100 Birr in December 2016 cost about ${avgRow ? Math.round(avgRow.v) : '—'} Birr on average. ${top.name} rose the most (${riseWords(top.v / 100)}); ${low.name.toLowerCase()} rose the least (${riseWords(low.v / 100)}).`;
+    ui.data = { rows, cur, ser, avgRow };
+    gsDetail(el);
   });
 
   dash.draw('groups', (el) => {
@@ -683,19 +838,20 @@
     document.querySelectorAll(`.cpi [data-play="${which}"]`).forEach((b) => { b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Play through months'); });
   }
   function startPlay(which) {
-    const months = which === 'basket' ? basketMonths() : regionMonths();
+    const months = which === 'basket' ? basketMonths() : which === 'group' ? groupMonths() : regionMonths();
     if (months.length < 2) return;
-    const idxKey = which === 'basket' ? 'basketIdx' : 'regionIdx';
+    const idxKey = which === 'basket' ? 'basketIdx' : which === 'group' ? 'groupIdx' : 'regionIdx';
     if (S[idxKey] == null || S[idxKey] >= months.length - 1) S[idxKey] = -1;
     document.querySelectorAll(`.cpi [data-play="${which}"]`).forEach((b) => { b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Pause'); });
     const step = () => {
       S[idxKey] += 1;
       if (S[idxKey] >= months.length - 1) { S[idxKey] = months.length - 1; stopPlay(which); }
       if (which === 'basket') ['basket', 'basket-month', 'basket-slider'].forEach((n) => dash.draw(n));
+      else if (which === 'group') redrawGroupRace();
       else redrawRegions();
     };
     step();
-    S.timers[which] = setInterval(step, S.playMs || 1400);
+    S.timers[which] = setInterval(step, which === 'group' ? 320 : S.playMs || 1400);
   }
   document.querySelectorAll('.cpi [data-play]').forEach((b) => b.addEventListener('click', () => {
     const w = b.dataset.play;

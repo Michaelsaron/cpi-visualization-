@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ethiopia CPI &amp; Inflation Explorer</title>
 <meta name="claude:search" content="An interactive dashboard of Ethiopia consumer price inflation from Sep 2018 to Oct 2026, built from Ethiopian Statistics Service data. Viewers explore trend lines, a heat calendar, the basket breakdown, regions, spending groups and a Birr purchasing-power calculator, or play it as a full-screen slideshow. Also called a CPI explorer or inflation tracker.">
-<link rel="stylesheet" href="local/fonts/roboto.css?v=1796837929">
-<link rel="stylesheet" href="local/theme.css?v=1796837929">
-<link rel="stylesheet" href="dashboard/style.css?v=1796837929">
-<link rel="stylesheet" href="local/ess-brand.css?v=1796837929">
-<link rel="stylesheet" href="local/deck.css?v=1796837929">
+<link rel="stylesheet" href="local/fonts/roboto.css?v=1796842005">
+<link rel="stylesheet" href="local/theme.css?v=1796842005">
+<link rel="stylesheet" href="dashboard/style.css?v=1796842005">
+<link rel="stylesheet" href="local/ess-brand.css?v=1796842005">
+<link rel="stylesheet" href="local/deck.css?v=1796842005">
 </head>
 <body>
 <div class="deck" id="deck">
@@ -210,7 +210,7 @@
     <div class="cpi-section-head">
       <div>
         <h2>Spending groups</h2>
-        <p class="cpi-sub">How much more expensive each kind of spending has become since December 2016.</p>
+        <p class="cpi-sub">How much more expensive each kind of spending has become since December 2016. Press play to watch the ranking change month by month, and point at a group for its story.</p>
       </div>
       <div class="cpi-seg" data-group="groupMode" aria-label="Group measure">
         <button type="button" data-val="simple" aria-pressed="true">Simple</button>
@@ -219,6 +219,11 @@
       </div>
     </div>
     <div class="cpi-chips" data-draw="group-chips" data-source="groups" aria-label="Spending groups"></div>
+    <div class="cpi-player" id="group-player">
+      <button type="button" class="cpi-play" data-play="group" aria-label="Play through months">▶</button>
+      <input type="range" class="cpi-range" data-draw="group-slider" data-source="groups" aria-label="Spending groups month">
+      <span class="cpi-player-label" data-draw="group-month">—</span>
+    </div>
     <div class="cpi-simple" data-draw="groups-simple" data-source="groups" id="groups-simple"></div>
     <div class="cpi-chart cpi-chart--main dash-skeleton" data-draw="groups" data-source="groups group_yoy" id="groups-chart"></div>
     <p class="cpi-foot">Group indices come from the detailed ESS tables, published from October 2018 to June 2023.</p>
@@ -296,12 +301,12 @@
     </div>
   </main>
 </div>
-<script src="local/d3.v7.min.js?v=1796837929"></script>
-<script src="local/dash-shim.js?v=1796837929"></script>
-<script src="dashboard/calcs.js?v=1796837929"></script>
-<script src="dashboard/charts.js?v=1796837929"></script>
-<script src="dashboard/app.js?v=1796837929"></script>
-<script src="local/deck.js?v=1796837929"></script>
+<script src="local/d3.v7.min.js?v=1796842005"></script>
+<script src="local/dash-shim.js?v=1796842005"></script>
+<script src="dashboard/calcs.js?v=1796842005"></script>
+<script src="dashboard/charts.js?v=1796842005"></script>
+<script src="dashboard/app.js?v=1796842005"></script>
+<script src="local/deck.js?v=1796842005"></script>
 <script>
   document.getElementById('theme-btn').addEventListener('click', () => {
     const r = document.documentElement;
