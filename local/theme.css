@@ -1,0 +1,93 @@
+/* Design tokens for running the dashboard locally, in ESS brand colours (light + dark).
+   ESS brand (ess.gov.et stylesheet & logo): blue #2B5BA8, navy #224986, gold #BB9271, green #0A9D49, text #252326.
+   Series colours are ESS hues stepped to pass the colour-blind checks. */
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: Roboto, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-anthropic-serif: Roboto, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --cds-font-size-caption: 12.5px;
+  --cds-font-size-body: 14px;
+  --cds-font-size-heading: 17px;
+  --cds-font-size-title: 20px;
+  --cds-font-weight-medium: 500;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 14px; --cds-pad-lg: 22px; --cds-pad-xl: 32px;
+  --cds-radius: 12px;
+
+  --ess-blue: #2b5ba8; --ess-navy: #224986; --ess-gold: #bb9271; --ess-green: #0a9d49;
+  --ess-heading: #224986; --ess-gold-text: #8a6328; --ess-blue-soft: #eaf0f9;
+  --ess-banner: linear-gradient(135deg, #1d3f75 0%, #224986 45%, #2b5ba8 100%);
+
+  --color-bg: #f3f5f9;
+  --color-panel: #ffffff;
+  --color-fg: #252326;
+  --color-fg-muted: #5d6470;
+  --color-border-line: #dfe4ec;
+  --color-ok: #018e11;
+  --color-warn: #b7791f;
+  --color-bad: #d6334a;
+  --cds-text-secondary: #626a76;
+  --cds-chart-grid: #edf0f5;
+  --cds-chart-axis: #c5ccd8;
+  --cds-chart-muted: #cdd3dd;
+  --cds-chart-reference: #7c8594;
+  --cds-surface-popover: #ffffff;
+  --cds-border: #d8dee8;
+  --cds-shadow-popover: 0 8px 24px rgba(34, 73, 134, .14);
+
+  --series-1: #2b5ba8; --series-2: #b8833f; --series-3: #14a37f; --series-4: #cf3f52;
+  --series-5: #8557d3; --series-6: #2a9d8f; --series-7: #224986; --series-8: #89683a;
+  --heat-0: #fff3c4; --heat-1: #fbc04a; --heat-2: #f28a2e; --heat-3: #d4433a; --heat-4: #7d1d4a;
+  --div-neg: #2b5ba8; --div-mid: #eef0f4; --div-pos: #e0602f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --ess-heading: #9dbbea; --ess-gold-text: #d4a866; --ess-blue-soft: #1a2540;
+    --ess-banner: linear-gradient(135deg, #12284d 0%, #1a3a6c 50%, #224986 100%);
+    --color-bg: #0d1320; --color-panel: #141c2c; --color-fg: #eef1f6; --color-fg-muted: #9aa4b5;
+    --color-border-line: #26324a; --color-ok: #3cc35a; --color-warn: #e0a42a; --color-bad: #ff6b7c;
+    --cds-text-secondary: #a0aabb; --cds-chart-grid: #1f2a3d; --cds-chart-axis: #3a4760; --cds-chart-muted: #3a4558;
+    --cds-chart-reference: #8a96aa; --cds-surface-popover: #1b2538; --cds-border: #2e3b55; --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.5);
+    --series-1: #4f86d6; --series-2: #c2853a; --series-3: #16aa86; --series-4: #e8606f;
+    --series-5: #9b7be0; --series-6: #33b3a3; --series-7: #7fa3dd; --series-8: #c9965a;
+    --heat-0: #2b2342; --heat-1: #6a2c5c; --heat-2: #c2413f; --heat-3: #f2892e; --heat-4: #ffd36b;
+    --div-neg: #4f86d6; --div-mid: #2a3346; --div-pos: #f2892e;
+  }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --ess-heading: #9dbbea; --ess-gold-text: #d4a866; --ess-blue-soft: #1a2540;
+    --ess-banner: linear-gradient(135deg, #12284d 0%, #1a3a6c 50%, #224986 100%);
+    --color-bg: #0d1320; --color-panel: #141c2c; --color-fg: #eef1f6; --color-fg-muted: #9aa4b5;
+    --color-border-line: #26324a; --color-ok: #3cc35a; --color-warn: #e0a42a; --color-bad: #ff6b7c;
+    --cds-text-secondary: #a0aabb; --cds-chart-grid: #1f2a3d; --cds-chart-axis: #3a4760; --cds-chart-muted: #3a4558;
+    --cds-chart-reference: #8a96aa; --cds-surface-popover: #1b2538; --cds-border: #2e3b55; --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.5);
+    --series-1: #4f86d6; --series-2: #c2853a; --series-3: #16aa86; --series-4: #e8606f;
+    --series-5: #9b7be0; --series-6: #33b3a3; --series-7: #7fa3dd; --series-8: #c9965a;
+    --heat-0: #2b2342; --heat-1: #6a2c5c; --heat-2: #c2413f; --heat-3: #f2892e; --heat-4: #ffd36b;
+    --div-neg: #4f86d6; --div-mid: #2a3346; --div-pos: #f2892e;
+}
+
+html { background: var(--color-bg); }
+body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); -webkit-font-smoothing: antialiased; }
+#dash-root { max-width: 1240px; margin: 0 auto; padding: 28px clamp(14px, 3vw, 36px) 48px; }
+
+.dash-select { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: 8px; padding: 6px 28px 6px 10px; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-fg-muted) 50%), linear-gradient(135deg, var(--color-fg-muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+
+.dash-skeleton { position: relative; color: transparent !important; }
+.dash-skeleton > * { visibility: hidden; }
+.dash-skeleton::after { content: ""; position: absolute; inset: 0; border-radius: 8px; background: var(--color-border-line); opacity: .55; }
+span.dash-skeleton { display: inline-block; min-width: 2.2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .dash-skeleton::after { animation: dash-pulse 1.2s ease-in-out infinite; }
+}
+@keyframes dash-pulse { 50% { opacity: .25; } }
+
+.local-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 18px; }
+.local-bar a { color: var(--color-fg); }
+.local-bar .links { display: flex; flex-wrap: wrap; gap: 12px; }
+.theme-btn { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+@media print { .local-bar { display: none; } }

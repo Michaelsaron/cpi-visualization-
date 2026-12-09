@@ -1,0 +1,799 @@
+month,group,index
+2018-10-01,General,128.1
+2018-11-01,General,126.7
+2018-12-01,General,128.8
+2019-01-01,General,130.7
+2019-02-01,General,131.1
+2019-03-01,General,134.0
+2019-04-01,General,136.4
+2019-05-01,General,142.3
+2019-06-01,General,144.3
+2019-07-01,General,146.3
+2019-08-01,General,149.8
+2019-09-01,General,152.3
+2019-10-01,General,152.1
+2019-11-01,General,153.1
+2019-12-01,General,154.0
+2020-01-01,General,155.1
+2020-02-01,General,159.5
+2020-03-01,General,164.2
+2020-04-01,General,167.6
+2020-05-01,General,170.5
+2020-06-01,General,175.4
+2020-07-01,General,179.0
+2020-08-01,General,179.8
+2020-09-01,General,180.8
+2020-10-01,General,181.5
+2020-11-01,General,182.2
+2020-12-01,General,182.0
+2021-01-01,General,185.0
+2021-02-01,General,192.4
+2021-03-01,General,198.4
+2021-04-01,General,200.0
+2021-05-01,General,204.4
+2021-06-01,General,218.6
+2021-07-01,General,226.3
+2021-08-01,General,234.5
+2021-09-01,General,243.8
+2021-10-01,General,243.8
+2021-11-01,General,242.3
+2021-12-01,General,245.8
+2022-01-01,General,248.7
+2022-02-01,General,257.0
+2022-03-01,General,267.3
+2022-04-01,General,273.1
+2022-05-01,General,280.4
+2022-06-01,General,293.0
+2022-07-01,General,302.0
+2022-08-01,General,310.8
+2022-09-01,General,318.6
+2022-10-01,General,321.2
+2022-11-01,General,327.4
+2022-12-01,General,328.9
+2023-01-01,General,333.1
+2023-02-01,General,339.4
+2023-03-01,General,358.8
+2023-04-01,General,364.7
+2023-05-01,General,366.7
+2023-06-01,General,379.0
+2018-10-01,Food & Non-Alcoholic Bev.,128.6
+2018-11-01,Food & Non-Alcoholic Bev.,127.8
+2018-12-01,Food & Non-Alcoholic Bev.,128.6
+2019-01-01,Food & Non-Alcoholic Bev.,130.1
+2019-02-01,Food & Non-Alcoholic Bev.,131.5
+2019-03-01,Food & Non-Alcoholic Bev.,134.3
+2019-04-01,Food & Non-Alcoholic Bev.,139.2
+2019-05-01,Food & Non-Alcoholic Bev.,147.6
+2019-06-01,Food & Non-Alcoholic Bev.,150.2
+2019-07-01,Food & Non-Alcoholic Bev.,152.6
+2019-08-01,Food & Non-Alcoholic Bev.,157.6
+2019-09-01,Food & Non-Alcoholic Bev.,159.5
+2019-10-01,Food & Non-Alcoholic Bev.,158.4
+2019-11-01,Food & Non-Alcoholic Bev.,159.1
+2019-12-01,Food & Non-Alcoholic Bev.,157.9
+2020-01-01,Food & Non-Alcoholic Bev.,158.7
+2020-02-01,Food & Non-Alcoholic Bev.,164.5
+2020-03-01,Food & Non-Alcoholic Bev.,170.4
+2020-04-01,Food & Non-Alcoholic Bev.,175.2
+2020-05-01,Food & Non-Alcoholic Bev.,177.6
+2020-06-01,Food & Non-Alcoholic Bev.,184.8
+2020-07-01,Food & Non-Alcoholic Bev.,190.7
+2020-08-01,Food & Non-Alcoholic Bev.,192.2
+2020-09-01,Food & Non-Alcoholic Bev.,193.4
+2020-10-01,Food & Non-Alcoholic Bev.,195.1
+2020-11-01,Food & Non-Alcoholic Bev.,194.3
+2020-12-01,Food & Non-Alcoholic Bev.,191.5
+2021-01-01,Food & Non-Alcoholic Bev.,195.5
+2021-02-01,Food & Non-Alcoholic Bev.,202.0
+2021-03-01,Food & Non-Alcoholic Bev.,208.4
+2021-04-01,Food & Non-Alcoholic Bev.,213.6
+2021-05-01,Food & Non-Alcoholic Bev.,220.1
+2021-06-01,Food & Non-Alcoholic Bev.,238.3
+2021-07-01,Food & Non-Alcoholic Bev.,251.7
+2021-08-01,Food & Non-Alcoholic Bev.,264.4
+2021-09-01,Food & Non-Alcoholic Bev.,274.5
+2021-10-01,Food & Non-Alcoholic Bev.,274.5
+2021-11-01,Food & Non-Alcoholic Bev.,269.9
+2021-12-01,Food & Non-Alcoholic Bev.,271.2
+2022-01-01,Food & Non-Alcoholic Bev.,273.5
+2022-02-01,Food & Non-Alcoholic Bev.,286.5
+2022-03-01,Food & Non-Alcoholic Bev.,299.0
+2022-04-01,Food & Non-Alcoholic Bev.,305.2
+2022-05-01,Food & Non-Alcoholic Bev.,316.8
+2022-06-01,Food & Non-Alcoholic Bev.,329.0
+2022-07-01,Food & Non-Alcoholic Bev.,341.2
+2022-08-01,Food & Non-Alcoholic Bev.,352.3
+2022-09-01,Food & Non-Alcoholic Bev.,359.6
+2022-10-01,Food & Non-Alcoholic Bev.,358.7
+2022-11-01,Food & Non-Alcoholic Bev.,362.1
+2022-12-01,Food & Non-Alcoholic Bev.,360.4
+2023-01-01,Food & Non-Alcoholic Bev.,365.4
+2023-02-01,Food & Non-Alcoholic Bev.,371.3
+2023-03-01,Food & Non-Alcoholic Bev.,397.2
+2023-04-01,Food & Non-Alcoholic Bev.,402.2
+2023-05-01,Food & Non-Alcoholic Bev.,406.9
+2023-06-01,Food & Non-Alcoholic Bev.,421.0
+2018-10-01,Non-Food,127.6
+2018-11-01,Non-Food,125.5
+2018-12-01,Non-Food,129.1
+2019-01-01,Non-Food,131.4
+2019-02-01,Non-Food,130.7
+2019-03-01,Non-Food,133.6
+2019-04-01,Non-Food,133.3
+2019-05-01,Non-Food,136.1
+2019-06-01,Non-Food,137.5
+2019-07-01,Non-Food,139.2
+2019-08-01,Non-Food,140.8
+2019-09-01,Non-Food,144.1
+2019-10-01,Non-Food,144.8
+2019-11-01,Non-Food,146.1
+2019-12-01,Non-Food,149.5
+2020-01-01,Non-Food,151.0
+2020-02-01,Non-Food,153.7
+2020-03-01,Non-Food,157.1
+2020-04-01,Non-Food,158.9
+2020-05-01,Non-Food,162.3
+2020-06-01,Non-Food,164.6
+2020-07-01,Non-Food,165.5
+2020-08-01,Non-Food,165.5
+2020-09-01,Non-Food,166.4
+2020-10-01,Non-Food,165.8
+2020-11-01,Non-Food,168.2
+2020-12-01,Non-Food,171.0
+2021-01-01,Non-Food,172.9
+2021-02-01,Non-Food,181.5
+2021-03-01,Non-Food,186.8
+2021-04-01,Non-Food,184.4
+2021-05-01,Non-Food,186.3
+2021-06-01,Non-Food,196.0
+2021-07-01,Non-Food,197.0
+2021-08-01,Non-Food,200.0
+2021-09-01,Non-Food,208.3
+2021-10-01,Non-Food,208.5
+2021-11-01,Non-Food,210.6
+2021-12-01,Non-Food,216.5
+2022-01-01,Non-Food,220.0
+2022-02-01,Non-Food,223.1
+2022-03-01,Non-Food,230.7
+2022-04-01,Non-Food,236.3
+2022-05-01,Non-Food,238.4
+2022-06-01,Non-Food,251.6
+2022-07-01,Non-Food,256.9
+2022-08-01,Non-Food,263.0
+2022-09-01,Non-Food,271.3
+2022-10-01,Non-Food,278.1
+2022-11-01,Non-Food,287.6
+2022-12-01,Non-Food,292.7
+2023-01-01,Non-Food,295.9
+2023-02-01,Non-Food,302.8
+2023-03-01,Non-Food,314.5
+2023-04-01,Non-Food,321.4
+2023-05-01,Non-Food,320.5
+2023-06-01,Non-Food,330.5
+2018-10-01,Alcoholic Bev. & Tobacco,109.8
+2018-11-01,Alcoholic Bev. & Tobacco,111.9
+2018-12-01,Alcoholic Bev. & Tobacco,115.2
+2019-01-01,Alcoholic Bev. & Tobacco,124.0
+2019-02-01,Alcoholic Bev. & Tobacco,117.7
+2019-03-01,Alcoholic Bev. & Tobacco,121.8
+2019-04-01,Alcoholic Bev. & Tobacco,124.7
+2019-05-01,Alcoholic Bev. & Tobacco,126.6
+2019-06-01,Alcoholic Bev. & Tobacco,124.0
+2019-07-01,Alcoholic Bev. & Tobacco,123.7
+2019-08-01,Alcoholic Bev. & Tobacco,126.3
+2019-09-01,Alcoholic Bev. & Tobacco,130.9
+2019-10-01,Alcoholic Bev. & Tobacco,131.8
+2019-11-01,Alcoholic Bev. & Tobacco,130.6
+2019-12-01,Alcoholic Bev. & Tobacco,132.1
+2020-01-01,Alcoholic Bev. & Tobacco,127.4
+2020-02-01,Alcoholic Bev. & Tobacco,132.4
+2020-03-01,Alcoholic Bev. & Tobacco,152.5
+2020-04-01,Alcoholic Bev. & Tobacco,158.8
+2020-05-01,Alcoholic Bev. & Tobacco,165.1
+2020-06-01,Alcoholic Bev. & Tobacco,165.2
+2020-07-01,Alcoholic Bev. & Tobacco,159.3
+2020-08-01,Alcoholic Bev. & Tobacco,156.3
+2020-09-01,Alcoholic Bev. & Tobacco,159.9
+2020-10-01,Alcoholic Bev. & Tobacco,163.4
+2020-11-01,Alcoholic Bev. & Tobacco,167.8
+2020-12-01,Alcoholic Bev. & Tobacco,175.3
+2021-01-01,Alcoholic Bev. & Tobacco,171.2
+2021-02-01,Alcoholic Bev. & Tobacco,177.3
+2021-03-01,Alcoholic Bev. & Tobacco,181.9
+2021-04-01,Alcoholic Bev. & Tobacco,178.1
+2021-05-01,Alcoholic Bev. & Tobacco,177.0
+2021-06-01,Alcoholic Bev. & Tobacco,196.8
+2021-07-01,Alcoholic Bev. & Tobacco,201.4
+2021-08-01,Alcoholic Bev. & Tobacco,194.1
+2021-09-01,Alcoholic Bev. & Tobacco,211.9
+2021-10-01,Alcoholic Bev. & Tobacco,214.7
+2021-11-01,Alcoholic Bev. & Tobacco,217.3
+2021-12-01,Alcoholic Bev. & Tobacco,224.0
+2022-01-01,Alcoholic Bev. & Tobacco,225.2
+2022-02-01,Alcoholic Bev. & Tobacco,234.1
+2022-03-01,Alcoholic Bev. & Tobacco,262.1
+2022-04-01,Alcoholic Bev. & Tobacco,255.0
+2022-05-01,Alcoholic Bev. & Tobacco,251.6
+2022-06-01,Alcoholic Bev. & Tobacco,271.7
+2022-07-01,Alcoholic Bev. & Tobacco,253.4
+2022-08-01,Alcoholic Bev. & Tobacco,262.3
+2022-09-01,Alcoholic Bev. & Tobacco,296.8
+2022-10-01,Alcoholic Bev. & Tobacco,290.9
+2022-11-01,Alcoholic Bev. & Tobacco,296.8
+2022-12-01,Alcoholic Bev. & Tobacco,308.9
+2023-01-01,Alcoholic Bev. & Tobacco,314.7
+2023-02-01,Alcoholic Bev. & Tobacco,322.4
+2023-03-01,Alcoholic Bev. & Tobacco,335.0
+2023-04-01,Alcoholic Bev. & Tobacco,332.5
+2023-05-01,Alcoholic Bev. & Tobacco,323.5
+2023-06-01,Alcoholic Bev. & Tobacco,344.4
+2018-10-01,Clothing & Footwear,146.6
+2018-11-01,Clothing & Footwear,141.1
+2018-12-01,Clothing & Footwear,147.4
+2019-01-01,Clothing & Footwear,149.9
+2019-02-01,Clothing & Footwear,152.1
+2019-03-01,Clothing & Footwear,150.8
+2019-04-01,Clothing & Footwear,149.1
+2019-05-01,Clothing & Footwear,153.5
+2019-06-01,Clothing & Footwear,152.3
+2019-07-01,Clothing & Footwear,159.3
+2019-08-01,Clothing & Footwear,152.8
+2019-09-01,Clothing & Footwear,157.1
+2019-10-01,Clothing & Footwear,156.8
+2019-11-01,Clothing & Footwear,158.6
+2019-12-01,Clothing & Footwear,160.5
+2020-01-01,Clothing & Footwear,162.8
+2020-02-01,Clothing & Footwear,155.7
+2020-03-01,Clothing & Footwear,160.7
+2020-04-01,Clothing & Footwear,161.9
+2020-05-01,Clothing & Footwear,164.9
+2020-06-01,Clothing & Footwear,174.5
+2020-07-01,Clothing & Footwear,171.0
+2020-08-01,Clothing & Footwear,170.5
+2020-09-01,Clothing & Footwear,169.3
+2020-10-01,Clothing & Footwear,175.9
+2020-11-01,Clothing & Footwear,178.0
+2020-12-01,Clothing & Footwear,178.0
+2021-01-01,Clothing & Footwear,180.2
+2021-02-01,Clothing & Footwear,192.6
+2021-03-01,Clothing & Footwear,183.9
+2021-04-01,Clothing & Footwear,195.3
+2021-05-01,Clothing & Footwear,201.8
+2021-06-01,Clothing & Footwear,200.0
+2021-07-01,Clothing & Footwear,210.0
+2021-08-01,Clothing & Footwear,212.5
+2021-09-01,Clothing & Footwear,217.1
+2021-10-01,Clothing & Footwear,220.5
+2021-11-01,Clothing & Footwear,223.5
+2021-12-01,Clothing & Footwear,225.1
+2022-01-01,Clothing & Footwear,225.8
+2022-02-01,Clothing & Footwear,230.7
+2022-03-01,Clothing & Footwear,221.0
+2022-04-01,Clothing & Footwear,238.2
+2022-05-01,Clothing & Footwear,255.2
+2022-06-01,Clothing & Footwear,257.4
+2022-07-01,Clothing & Footwear,273.7
+2022-08-01,Clothing & Footwear,303.6
+2022-09-01,Clothing & Footwear,283.7
+2022-10-01,Clothing & Footwear,299.9
+2022-11-01,Clothing & Footwear,311.3
+2022-12-01,Clothing & Footwear,311.5
+2023-01-01,Clothing & Footwear,317.3
+2023-02-01,Clothing & Footwear,324.7
+2023-03-01,Clothing & Footwear,341.6
+2023-04-01,Clothing & Footwear,367.4
+2023-05-01,Clothing & Footwear,347.5
+2023-06-01,Clothing & Footwear,340.0
+2018-10-01,"Housing, Water, Electricity & Fuels",132.0
+2018-11-01,"Housing, Water, Electricity & Fuels",127.1
+2018-12-01,"Housing, Water, Electricity & Fuels",131.0
+2019-01-01,"Housing, Water, Electricity & Fuels",132.6
+2019-02-01,"Housing, Water, Electricity & Fuels",130.7
+2019-03-01,"Housing, Water, Electricity & Fuels",135.9
+2019-04-01,"Housing, Water, Electricity & Fuels",134.2
+2019-05-01,"Housing, Water, Electricity & Fuels",137.8
+2019-06-01,"Housing, Water, Electricity & Fuels",138.9
+2019-07-01,"Housing, Water, Electricity & Fuels",140.5
+2019-08-01,"Housing, Water, Electricity & Fuels",145.8
+2019-09-01,"Housing, Water, Electricity & Fuels",147.9
+2019-10-01,"Housing, Water, Electricity & Fuels",149.8
+2019-11-01,"Housing, Water, Electricity & Fuels",152.8
+2019-12-01,"Housing, Water, Electricity & Fuels",158.7
+2020-01-01,"Housing, Water, Electricity & Fuels",162.6
+2020-02-01,"Housing, Water, Electricity & Fuels",169.6
+2020-03-01,"Housing, Water, Electricity & Fuels",169.5
+2020-04-01,"Housing, Water, Electricity & Fuels",168.7
+2020-05-01,"Housing, Water, Electricity & Fuels",168.3
+2020-06-01,"Housing, Water, Electricity & Fuels",168.6
+2020-07-01,"Housing, Water, Electricity & Fuels",170.6
+2020-08-01,"Housing, Water, Electricity & Fuels",171.2
+2020-09-01,"Housing, Water, Electricity & Fuels",174.7
+2020-10-01,"Housing, Water, Electricity & Fuels",171.6
+2020-11-01,"Housing, Water, Electricity & Fuels",176.0
+2020-12-01,"Housing, Water, Electricity & Fuels",176.7
+2021-01-01,"Housing, Water, Electricity & Fuels",181.2
+2021-02-01,"Housing, Water, Electricity & Fuels",188.4
+2021-03-01,"Housing, Water, Electricity & Fuels",195.9
+2021-04-01,"Housing, Water, Electricity & Fuels",184.0
+2021-05-01,"Housing, Water, Electricity & Fuels",184.3
+2021-06-01,"Housing, Water, Electricity & Fuels",199.2
+2021-07-01,"Housing, Water, Electricity & Fuels",195.2
+2021-08-01,"Housing, Water, Electricity & Fuels",201.1
+2021-09-01,"Housing, Water, Electricity & Fuels",209.7
+2021-10-01,"Housing, Water, Electricity & Fuels",207.7
+2021-11-01,"Housing, Water, Electricity & Fuels",208.5
+2021-12-01,"Housing, Water, Electricity & Fuels",218.2
+2022-01-01,"Housing, Water, Electricity & Fuels",222.9
+2022-02-01,"Housing, Water, Electricity & Fuels",222.0
+2022-03-01,"Housing, Water, Electricity & Fuels",224.8
+2022-04-01,"Housing, Water, Electricity & Fuels",228.5
+2022-05-01,"Housing, Water, Electricity & Fuels",222.1
+2022-06-01,"Housing, Water, Electricity & Fuels",232.7
+2022-07-01,"Housing, Water, Electricity & Fuels",239.3
+2022-08-01,"Housing, Water, Electricity & Fuels",235.2
+2022-09-01,"Housing, Water, Electricity & Fuels",244.3
+2022-10-01,"Housing, Water, Electricity & Fuels",249.7
+2022-11-01,"Housing, Water, Electricity & Fuels",265.7
+2022-12-01,"Housing, Water, Electricity & Fuels",266.2
+2023-01-01,"Housing, Water, Electricity & Fuels",268.1
+2023-02-01,"Housing, Water, Electricity & Fuels",276.1
+2023-03-01,"Housing, Water, Electricity & Fuels",284.3
+2023-04-01,"Housing, Water, Electricity & Fuels",290.7
+2023-05-01,"Housing, Water, Electricity & Fuels",293.9
+2023-06-01,"Housing, Water, Electricity & Fuels",300.7
+2018-10-01,Furnishings & Household Equip.,135.7
+2018-11-01,Furnishings & Household Equip.,135.4
+2018-12-01,Furnishings & Household Equip.,137.8
+2019-01-01,Furnishings & Household Equip.,140.3
+2019-02-01,Furnishings & Household Equip.,141.3
+2019-03-01,Furnishings & Household Equip.,142.8
+2019-04-01,Furnishings & Household Equip.,144.3
+2019-05-01,Furnishings & Household Equip.,146.6
+2019-06-01,Furnishings & Household Equip.,148.5
+2019-07-01,Furnishings & Household Equip.,149.9
+2019-08-01,Furnishings & Household Equip.,150.2
+2019-09-01,Furnishings & Household Equip.,150.0
+2019-10-01,Furnishings & Household Equip.,150.8
+2019-11-01,Furnishings & Household Equip.,151.1
+2019-12-01,Furnishings & Household Equip.,152.3
+2020-01-01,Furnishings & Household Equip.,153.7
+2020-02-01,Furnishings & Household Equip.,152.7
+2020-03-01,Furnishings & Household Equip.,154.4
+2020-04-01,Furnishings & Household Equip.,155.5
+2020-05-01,Furnishings & Household Equip.,156.0
+2020-06-01,Furnishings & Household Equip.,157.8
+2020-07-01,Furnishings & Household Equip.,157.9
+2020-08-01,Furnishings & Household Equip.,159.1
+2020-09-01,Furnishings & Household Equip.,159.2
+2020-10-01,Furnishings & Household Equip.,159.3
+2020-11-01,Furnishings & Household Equip.,159.2
+2020-12-01,Furnishings & Household Equip.,160.8
+2021-01-01,Furnishings & Household Equip.,164.2
+2021-02-01,Furnishings & Household Equip.,174.4
+2021-03-01,Furnishings & Household Equip.,182.2
+2021-04-01,Furnishings & Household Equip.,190.6
+2021-05-01,Furnishings & Household Equip.,195.3
+2021-06-01,Furnishings & Household Equip.,204.2
+2021-07-01,Furnishings & Household Equip.,210.9
+2021-08-01,Furnishings & Household Equip.,219.5
+2021-09-01,Furnishings & Household Equip.,223.1
+2021-10-01,Furnishings & Household Equip.,224.5
+2021-11-01,Furnishings & Household Equip.,227.4
+2021-12-01,Furnishings & Household Equip.,232.7
+2022-01-01,Furnishings & Household Equip.,237.3
+2022-02-01,Furnishings & Household Equip.,247.9
+2022-03-01,Furnishings & Household Equip.,263.1
+2022-04-01,Furnishings & Household Equip.,278.6
+2022-05-01,Furnishings & Household Equip.,290.7
+2022-06-01,Furnishings & Household Equip.,308.2
+2022-07-01,Furnishings & Household Equip.,319.4
+2022-08-01,Furnishings & Household Equip.,329.6
+2022-09-01,Furnishings & Household Equip.,333.5
+2022-10-01,Furnishings & Household Equip.,351.4
+2022-11-01,Furnishings & Household Equip.,358.9
+2022-12-01,Furnishings & Household Equip.,372.1
+2023-01-01,Furnishings & Household Equip.,374.2
+2023-02-01,Furnishings & Household Equip.,387.8
+2023-03-01,Furnishings & Household Equip.,398.2
+2023-04-01,Furnishings & Household Equip.,407.1
+2023-05-01,Furnishings & Household Equip.,412.0
+2023-06-01,Furnishings & Household Equip.,429.9
+2018-10-01,Health,109.6
+2018-11-01,Health,109.6
+2018-12-01,Health,112.6
+2019-01-01,Health,112.4
+2019-02-01,Health,115.1
+2019-03-01,Health,120.6
+2019-04-01,Health,117.5
+2019-05-01,Health,114.9
+2019-06-01,Health,111.9
+2019-07-01,Health,116.1
+2019-08-01,Health,120.0
+2019-09-01,Health,124.6
+2019-10-01,Health,124.0
+2019-11-01,Health,124.5
+2019-12-01,Health,131.2
+2020-01-01,Health,124.7
+2020-02-01,Health,130.1
+2020-03-01,Health,136.0
+2020-04-01,Health,139.0
+2020-05-01,Health,152.4
+2020-06-01,Health,138.9
+2020-07-01,Health,151.1
+2020-08-01,Health,141.6
+2020-09-01,Health,149.5
+2020-10-01,Health,149.2
+2020-11-01,Health,150.9
+2020-12-01,Health,167.7
+2021-01-01,Health,162.0
+2021-02-01,Health,169.0
+2021-03-01,Health,180.7
+2021-04-01,Health,184.1
+2021-05-01,Health,186.6
+2021-06-01,Health,198.1
+2021-07-01,Health,204.1
+2021-08-01,Health,206.4
+2021-09-01,Health,208.3
+2021-10-01,Health,213.6
+2021-11-01,Health,227.7
+2021-12-01,Health,223.5
+2022-01-01,Health,228.5
+2022-02-01,Health,233.0
+2022-03-01,Health,236.7
+2022-04-01,Health,244.7
+2022-05-01,Health,245.6
+2022-06-01,Health,250.5
+2022-07-01,Health,253.1
+2022-08-01,Health,261.3
+2022-09-01,Health,255.2
+2022-10-01,Health,264.7
+2022-11-01,Health,269.2
+2022-12-01,Health,270.8
+2023-01-01,Health,276.3
+2023-02-01,Health,282.3
+2023-03-01,Health,322.3
+2023-04-01,Health,316.5
+2023-05-01,Health,327.8
+2023-06-01,Health,344.7
+2018-10-01,Transport,117.0
+2018-11-01,Transport,119.3
+2018-12-01,Transport,122.9
+2019-01-01,Transport,126.7
+2019-02-01,Transport,128.4
+2019-03-01,Transport,131.5
+2019-04-01,Transport,129.8
+2019-05-01,Transport,133.5
+2019-06-01,Transport,133.6
+2019-07-01,Transport,134.3
+2019-08-01,Transport,133.8
+2019-09-01,Transport,140.0
+2019-10-01,Transport,139.8
+2019-11-01,Transport,138.1
+2019-12-01,Transport,140.6
+2020-01-01,Transport,143.7
+2020-02-01,Transport,147.2
+2020-03-01,Transport,148.8
+2020-04-01,Transport,166.3
+2020-05-01,Transport,197.3
+2020-06-01,Transport,214.1
+2020-07-01,Transport,227.8
+2020-08-01,Transport,232.1
+2020-09-01,Transport,194.9
+2020-10-01,Transport,170.8
+2020-11-01,Transport,170.5
+2020-12-01,Transport,171.9
+2021-01-01,Transport,176.4
+2021-02-01,Transport,207.5
+2021-03-01,Transport,216.2
+2021-04-01,Transport,207.8
+2021-05-01,Transport,213.2
+2021-06-01,Transport,207.6
+2021-07-01,Transport,209.1
+2021-08-01,Transport,207.3
+2021-09-01,Transport,210.5
+2021-10-01,Transport,204.3
+2021-11-01,Transport,210.3
+2021-12-01,Transport,213.3
+2022-01-01,Transport,221.1
+2022-02-01,Transport,221.6
+2022-03-01,Transport,209.1
+2022-04-01,Transport,209.6
+2022-05-01,Transport,228.6
+2022-06-01,Transport,232.3
+2022-07-01,Transport,254.3
+2022-08-01,Transport,270.0
+2022-09-01,Transport,270.8
+2022-10-01,Transport,284.0
+2022-11-01,Transport,283.8
+2022-12-01,Transport,268.6
+2023-01-01,Transport,272.8
+2023-02-01,Transport,277.5
+2023-03-01,Transport,280.1
+2023-04-01,Transport,279.1
+2023-05-01,Transport,298.1
+2023-06-01,Transport,293.7
+2018-10-01,Communication,101.8
+2018-11-01,Communication,101.3
+2018-12-01,Communication,100.1
+2019-01-01,Communication,101.0
+2019-02-01,Communication,101.4
+2019-03-01,Communication,102.1
+2019-04-01,Communication,103.6
+2019-05-01,Communication,106.2
+2019-06-01,Communication,106.6
+2019-07-01,Communication,106.1
+2019-08-01,Communication,106.5
+2019-09-01,Communication,104.3
+2019-10-01,Communication,103.7
+2019-11-01,Communication,104.7
+2019-12-01,Communication,100.1
+2020-01-01,Communication,99.4
+2020-02-01,Communication,101.1
+2020-03-01,Communication,102.5
+2020-04-01,Communication,103.9
+2020-05-01,Communication,112.1
+2020-06-01,Communication,108.4
+2020-07-01,Communication,105.6
+2020-08-01,Communication,106.4
+2020-09-01,Communication,106.3
+2020-10-01,Communication,105.6
+2020-11-01,Communication,103.8
+2020-12-01,Communication,103.6
+2021-01-01,Communication,104.3
+2021-02-01,Communication,121.3
+2021-03-01,Communication,126.2
+2021-04-01,Communication,127.4
+2021-05-01,Communication,125.3
+2021-06-01,Communication,125.0
+2021-07-01,Communication,116.1
+2021-08-01,Communication,122.3
+2021-09-01,Communication,121.3
+2021-10-01,Communication,121.7
+2021-11-01,Communication,120.3
+2021-12-01,Communication,120.8
+2022-01-01,Communication,122.2
+2022-02-01,Communication,126.6
+2022-03-01,Communication,128.5
+2022-04-01,Communication,128.8
+2022-05-01,Communication,129.1
+2022-06-01,Communication,131.9
+2022-07-01,Communication,132.8
+2022-08-01,Communication,132.5
+2022-09-01,Communication,135.7
+2022-10-01,Communication,128.0
+2022-11-01,Communication,128.1
+2022-12-01,Communication,126.6
+2023-01-01,Communication,126.4
+2023-02-01,Communication,130.0
+2023-03-01,Communication,128.6
+2023-04-01,Communication,129.8
+2023-05-01,Communication,129.0
+2023-06-01,Communication,141.5
+2018-10-01,Recreation & Culture,124.3
+2018-11-01,Recreation & Culture,124.6
+2018-12-01,Recreation & Culture,125.8
+2019-01-01,Recreation & Culture,125.1
+2019-02-01,Recreation & Culture,127.5
+2019-03-01,Recreation & Culture,127.2
+2019-04-01,Recreation & Culture,126.8
+2019-05-01,Recreation & Culture,129.3
+2019-06-01,Recreation & Culture,127.2
+2019-07-01,Recreation & Culture,126.5
+2019-08-01,Recreation & Culture,129.3
+2019-09-01,Recreation & Culture,133.7
+2019-10-01,Recreation & Culture,139.1
+2019-11-01,Recreation & Culture,144.9
+2019-12-01,Recreation & Culture,140.1
+2020-01-01,Recreation & Culture,144.7
+2020-02-01,Recreation & Culture,143.3
+2020-03-01,Recreation & Culture,141.5
+2020-04-01,Recreation & Culture,140.9
+2020-05-01,Recreation & Culture,142.7
+2020-06-01,Recreation & Culture,137.4
+2020-07-01,Recreation & Culture,140.2
+2020-08-01,Recreation & Culture,139.6
+2020-09-01,Recreation & Culture,140.8
+2020-10-01,Recreation & Culture,147.3
+2020-11-01,Recreation & Culture,153.2
+2020-12-01,Recreation & Culture,161.1
+2021-01-01,Recreation & Culture,161.7
+2021-02-01,Recreation & Culture,161.1
+2021-03-01,Recreation & Culture,166.4
+2021-04-01,Recreation & Culture,171.9
+2021-05-01,Recreation & Culture,175.6
+2021-06-01,Recreation & Culture,179.2
+2021-07-01,Recreation & Culture,180.7
+2021-08-01,Recreation & Culture,185.5
+2021-09-01,Recreation & Culture,201.4
+2021-10-01,Recreation & Culture,217.7
+2021-11-01,Recreation & Culture,220.7
+2021-12-01,Recreation & Culture,223.7
+2022-01-01,Recreation & Culture,232.1
+2022-02-01,Recreation & Culture,236.4
+2022-03-01,Recreation & Culture,246.5
+2022-04-01,Recreation & Culture,248.6
+2022-05-01,Recreation & Culture,257.5
+2022-06-01,Recreation & Culture,263.8
+2022-07-01,Recreation & Culture,264.7
+2022-08-01,Recreation & Culture,273.7
+2022-09-01,Recreation & Culture,320.7
+2022-10-01,Recreation & Culture,347.6
+2022-11-01,Recreation & Culture,350.6
+2022-12-01,Recreation & Culture,353.5
+2023-01-01,Recreation & Culture,353.7
+2023-02-01,Recreation & Culture,363.8
+2023-03-01,Recreation & Culture,362.2
+2023-04-01,Recreation & Culture,363.7
+2023-05-01,Recreation & Culture,360.4
+2023-06-01,Recreation & Culture,349.0
+2018-10-01,Education,126.3
+2018-11-01,Education,126.6
+2018-12-01,Education,124.5
+2019-01-01,Education,125.3
+2019-02-01,Education,126.4
+2019-03-01,Education,127.3
+2019-04-01,Education,129.8
+2019-05-01,Education,128.9
+2019-06-01,Education,129.9
+2019-07-01,Education,131.5
+2019-08-01,Education,130.6
+2019-09-01,Education,135.7
+2019-10-01,Education,131.8
+2019-11-01,Education,136.0
+2019-12-01,Education,134.4
+2020-01-01,Education,138.1
+2020-02-01,Education,132.8
+2020-03-01,Education,132.0
+2020-04-01,Education,134.7
+2020-05-01,Education,135.1
+2020-06-01,Education,137.1
+2020-07-01,Education,127.1
+2020-08-01,Education,123.8
+2020-09-01,Education,140.0
+2020-10-01,Education,146.3
+2020-11-01,Education,145.5
+2020-12-01,Education,144.8
+2021-01-01,Education,148.4
+2021-02-01,Education,148.9
+2021-03-01,Education,152.4
+2021-04-01,Education,153.6
+2021-05-01,Education,153.2
+2021-06-01,Education,151.5
+2021-07-01,Education,155.8
+2021-08-01,Education,155.3
+2021-09-01,Education,183.6
+2021-10-01,Education,180.6
+2021-11-01,Education,185.0
+2021-12-01,Education,188.8
+2022-01-01,Education,189.6
+2022-02-01,Education,191.1
+2022-03-01,Education,189.4
+2022-04-01,Education,196.9
+2022-05-01,Education,197.2
+2022-06-01,Education,196.2
+2022-07-01,Education,199.1
+2022-08-01,Education,202.6
+2022-09-01,Education,220.2
+2022-10-01,Education,220.5
+2022-11-01,Education,225.0
+2022-12-01,Education,221.9
+2023-01-01,Education,221.2
+2023-02-01,Education,224.4
+2023-03-01,Education,224.7
+2023-04-01,Education,228.7
+2023-05-01,Education,223.6
+2023-06-01,Education,241.4
+2018-10-01,Restaurants & Hotels,126.8
+2018-11-01,Restaurants & Hotels,126.8
+2018-12-01,Restaurants & Hotels,130.7
+2019-01-01,Restaurants & Hotels,130.1
+2019-02-01,Restaurants & Hotels,130.4
+2019-03-01,Restaurants & Hotels,131.9
+2019-04-01,Restaurants & Hotels,131.9
+2019-05-01,Restaurants & Hotels,131.8
+2019-06-01,Restaurants & Hotels,143.4
+2019-07-01,Restaurants & Hotels,143.3
+2019-08-01,Restaurants & Hotels,143.4
+2019-09-01,Restaurants & Hotels,150.9
+2019-10-01,Restaurants & Hotels,150.4
+2019-11-01,Restaurants & Hotels,150.4
+2019-12-01,Restaurants & Hotels,155.1
+2020-01-01,Restaurants & Hotels,155.1
+2020-02-01,Restaurants & Hotels,157.1
+2020-03-01,Restaurants & Hotels,157.8
+2020-04-01,Restaurants & Hotels,157.9
+2020-05-01,Restaurants & Hotels,157.9
+2020-06-01,Restaurants & Hotels,162.1
+2020-07-01,Restaurants & Hotels,163.2
+2020-08-01,Restaurants & Hotels,163.2
+2020-09-01,Restaurants & Hotels,169.3
+2020-10-01,Restaurants & Hotels,174.3
+2020-11-01,Restaurants & Hotels,174.3
+2020-12-01,Restaurants & Hotels,181.6
+2021-01-01,Restaurants & Hotels,180.1
+2021-02-01,Restaurants & Hotels,180.1
+2021-03-01,Restaurants & Hotels,189.6
+2021-04-01,Restaurants & Hotels,189.3
+2021-05-01,Restaurants & Hotels,189.3
+2021-06-01,Restaurants & Hotels,199.8
+2021-07-01,Restaurants & Hotels,199.8
+2021-08-01,Restaurants & Hotels,199.8
+2021-09-01,Restaurants & Hotels,216.2
+2021-10-01,Restaurants & Hotels,216.2
+2021-11-01,Restaurants & Hotels,216.2
+2021-12-01,Restaurants & Hotels,223.3
+2022-01-01,Restaurants & Hotels,224.3
+2022-02-01,Restaurants & Hotels,224.3
+2022-03-01,Restaurants & Hotels,251.5
+2022-04-01,Restaurants & Hotels,251.5
+2022-05-01,Restaurants & Hotels,251.5
+2022-06-01,Restaurants & Hotels,283.6
+2022-07-01,Restaurants & Hotels,283.6
+2022-08-01,Restaurants & Hotels,284.9
+2022-09-01,Restaurants & Hotels,304.7
+2022-10-01,Restaurants & Hotels,304.7
+2022-11-01,Restaurants & Hotels,304.7
+2022-12-01,Restaurants & Hotels,326.8
+2023-01-01,Restaurants & Hotels,328.4
+2023-02-01,Restaurants & Hotels,328.4
+2023-03-01,Restaurants & Hotels,349.7
+2023-04-01,Restaurants & Hotels,355.3
+2023-05-01,Restaurants & Hotels,350.1
+2023-06-01,Restaurants & Hotels,378.6
+2018-10-01,Misc. Goods & Services,118.4
+2018-11-01,Misc. Goods & Services,119.8
+2018-12-01,Misc. Goods & Services,121.1
+2019-01-01,Misc. Goods & Services,122.5
+2019-02-01,Misc. Goods & Services,123.4
+2019-03-01,Misc. Goods & Services,125.0
+2019-04-01,Misc. Goods & Services,127.9
+2019-05-01,Misc. Goods & Services,133.1
+2019-06-01,Misc. Goods & Services,133.3
+2019-07-01,Misc. Goods & Services,133.4
+2019-08-01,Misc. Goods & Services,134.8
+2019-09-01,Misc. Goods & Services,138.5
+2019-10-01,Misc. Goods & Services,139.1
+2019-11-01,Misc. Goods & Services,138.8
+2019-12-01,Misc. Goods & Services,141.4
+2020-01-01,Misc. Goods & Services,143.8
+2020-02-01,Misc. Goods & Services,145.3
+2020-03-01,Misc. Goods & Services,147.5
+2020-04-01,Misc. Goods & Services,148.3
+2020-05-01,Misc. Goods & Services,149.4
+2020-06-01,Misc. Goods & Services,150.8
+2020-07-01,Misc. Goods & Services,152.6
+2020-08-01,Misc. Goods & Services,154.2
+2020-09-01,Misc. Goods & Services,159.2
+2020-10-01,Misc. Goods & Services,159.4
+2020-11-01,Misc. Goods & Services,161.3
+2020-12-01,Misc. Goods & Services,163.1
+2021-01-01,Misc. Goods & Services,165.4
+2021-02-01,Misc. Goods & Services,169.8
+2021-03-01,Misc. Goods & Services,172.7
+2021-04-01,Misc. Goods & Services,179.4
+2021-05-01,Misc. Goods & Services,185.2
+2021-06-01,Misc. Goods & Services,189.6
+2021-07-01,Misc. Goods & Services,192.4
+2021-08-01,Misc. Goods & Services,195.5
+2021-09-01,Misc. Goods & Services,197.4
+2021-10-01,Misc. Goods & Services,198.5
+2021-11-01,Misc. Goods & Services,201.0
+2021-12-01,Misc. Goods & Services,201.5
+2022-01-01,Misc. Goods & Services,207.8
+2022-02-01,Misc. Goods & Services,214.4
+2022-03-01,Misc. Goods & Services,225.3
+2022-04-01,Misc. Goods & Services,243.0
+2022-05-01,Misc. Goods & Services,250.2
+2022-06-01,Misc. Goods & Services,268.2
+2022-07-01,Misc. Goods & Services,276.2
+2022-08-01,Misc. Goods & Services,287.7
+2022-09-01,Misc. Goods & Services,299.1
+2022-10-01,Misc. Goods & Services,314.3
+2022-11-01,Misc. Goods & Services,327.4
+2022-12-01,Misc. Goods & Services,337.9
+2023-01-01,Misc. Goods & Services,344.8
+2023-02-01,Misc. Goods & Services,349.6
+2023-03-01,Misc. Goods & Services,360.1
+2023-04-01,Misc. Goods & Services,365.5
+2023-05-01,Misc. Goods & Services,367.6
+2023-06-01,Misc. Goods & Services,375.1

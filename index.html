@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethiopia CPI &amp; Inflation Explorer</title>
+<meta name="claude:search" content="An interactive dashboard of Ethiopia consumer price inflation from Sep 2018 to Oct 2026, built from Ethiopian Statistics Service data. Viewers explore trend lines, a heat calendar, the basket breakdown, regions, spending groups and a Birr purchasing-power calculator, or play it as a full-screen slideshow. Also called a CPI explorer or inflation tracker.">
+<link rel="stylesheet" href="local/fonts/roboto.css?v=1796837929">
+<link rel="stylesheet" href="local/theme.css?v=1796837929">
+<link rel="stylesheet" href="dashboard/style.css?v=1796837929">
+<link rel="stylesheet" href="local/ess-brand.css?v=1796837929">
+<link rel="stylesheet" href="local/deck.css?v=1796837929">
+</head>
+<body>
+<div class="deck" id="deck">
+  <aside class="deck-side" aria-label="Topics">
+    <div class="deck-brand">
+      <span class="deck-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div><b>Ethiopia CPI</b><small>Inflation Explorer</small></div>
+    </div>
+    <nav class="deck-nav" id="deck-nav" aria-label="Visualizations"></nav>
+    <div class="deck-tools">
+      <button type="button" class="deck-btn deck-btn--primary" id="deck-show" aria-pressed="false" title="Play show (Space)">
+        <svg class="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-play" d="M7 4l13 8-13 8z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16"/></svg><span class="tx">Play show</span>
+      </button>
+      <div class="deck-row">
+        <button type="button" class="deck-btn" id="deck-full" title="Full screen (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">Full screen</span></button>
+        <button type="button" class="deck-btn theme-btn" id="theme-btn" title="Light / dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><span class="tx">Light / dark</span></button>
+      </div>
+      <button type="button" class="deck-btn deck-collapse" id="deck-collapse" aria-label="Collapse sidebar" title="Collapse sidebar (S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="deck-src">
+      Data: Ethiopian Statistics Service (ESS), <a href="https://ess.gov.et/price/" target="_blank" rel="noopener">ess.gov.et/price</a><br>
+      CSV: <a href="data/national.csv" download>national</a> · <a href="data/regional.csv" download>regional</a> · <a href="data/groups.csv" download>groups</a> · <a href="data/items.csv" download>items</a><br>
+      <span class="deck-hint"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>Space</kbd> show · <kbd>F</kbd> full screen</span>
+    </div>
+  </aside>
+  <main class="deck-stage" id="dash-root" data-fit>
+    <div class="deck-progress" aria-hidden="true"><i id="deck-bar"></i></div>
+<div class="cpi" id="cpi-top">
+  <div class="cpi-flag" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="cpi-head" id="overview">
+    <p class="cpi-kicker">Ethiopian Statistics Service · Consumer Price Index · Sep 2018 – Oct 2026</p>
+    <h1 class="cpi-title">Ethiopia Inflation Explorer</h1>
+    <p class="cpi-lede" id="takeaway">
+      Headline inflation stood at <b data-draw="t-latest" data-source="headline" data-field="latest" data-where="measure=yoy_general">—</b>% in
+      <span data-draw="t-month">—</span>, <span data-draw="t-dir">—</span>
+      <b data-draw="t-ago" data-source="headline" data-field="year_ago" data-where="measure=yoy_general">—</b>% a year earlier.
+      Food prices were up <b data-draw="t-food" data-source="headline" data-field="latest" data-where="measure=yoy_food">—</b>% on the year and non-food prices
+      <b data-draw="t-nonfood" data-source="headline" data-field="latest" data-where="measure=yoy_nonfood">—</b>%. The peak since 2018 was
+      <b data-draw="t-peak" data-source="peaks" data-field="value" data-where="measure=yoy_general">—</b>% in <span data-draw="t-peakmonth">—</span>.
+    </p>
+    <nav class="cpi-nav" aria-label="Sections">
+      <a href="#explorer" data-jump="explorer">Trend explorer</a>
+      <a href="#calendar" data-jump="calendar">Heat calendar</a>
+      <a href="#basket" data-jump="basket">Basket breakdown</a>
+      <a href="#regions" data-jump="regions">Regions</a>
+      <a href="#groups" data-jump="groups">Spending groups</a>
+      <a href="#purchasing" data-jump="purchasing">Birr calculator</a>
+      <a href="#data" data-jump="data">Data table</a>
+    </nav>
+  </header>
+
+  <section class="cpi-kpis" id="kpis" aria-label="Latest figures">
+    <article class="cpi-card cpi-kpi cpi-kpi--hero" id="kpi-general">
+      <h3>Headline inflation</h3>
+      <p class="cpi-sub">Year-on-year, <span data-draw="kpi-month">—</span></p>
+      <p class="cpi-big"><span class="dash-skeleton" data-draw="kpi-latest" data-measure="yoy_general" data-source="headline" data-field="latest" data-where="measure=yoy_general">—</span><small>%</small></p>
+      <p class="cpi-delta" data-draw="kpi-dir" data-measure="yoy_general">—</p>
+      <p class="cpi-delta-line"><span data-draw="kpi-change" data-measure="yoy_general" data-source="headline" data-field="change" data-where="measure=yoy_general">—</span> pp vs a year earlier</p>
+      <div class="cpi-spark" data-draw="spark" data-measure="yoy_general" data-source="national"></div>
+    </article>
+    <article class="cpi-card cpi-kpi" id="kpi-food">
+      <h3>Food inflation</h3>
+      <p class="cpi-sub">Food &amp; non-alcoholic beverages, y/y</p>
+      <p class="cpi-big"><span class="dash-skeleton" data-draw="kpi-latest" data-measure="yoy_food" data-source="headline" data-field="latest" data-where="measure=yoy_food">—</span><small>%</small></p>
+      <p class="cpi-delta" data-draw="kpi-dir" data-measure="yoy_food">—</p>
+      <p class="cpi-delta-line"><span data-draw="kpi-change" data-measure="yoy_food" data-source="headline" data-field="change" data-where="measure=yoy_food">—</span> pp vs a year earlier</p>
+      <div class="cpi-spark" data-draw="spark" data-measure="yoy_food" data-source="national"></div>
+    </article>
+    <article class="cpi-card cpi-kpi" id="kpi-nonfood">
+      <h3>Non-food inflation</h3>
+      <p class="cpi-sub">All other goods &amp; services, y/y</p>
+      <p class="cpi-big"><span class="dash-skeleton" data-draw="kpi-latest" data-measure="yoy_nonfood" data-source="headline" data-field="latest" data-where="measure=yoy_nonfood">—</span><small>%</small></p>
+      <p class="cpi-delta" data-draw="kpi-dir" data-measure="yoy_nonfood">—</p>
+      <p class="cpi-delta-line"><span data-draw="kpi-change" data-measure="yoy_nonfood" data-source="headline" data-field="change" data-where="measure=yoy_nonfood">—</span> pp vs a year earlier</p>
+      <div class="cpi-spark" data-draw="spark" data-measure="yoy_nonfood" data-source="national"></div>
+    </article>
+    <article class="cpi-card cpi-kpi" id="kpi-mom">
+      <h3>Monthly change</h3>
+      <p class="cpi-sub">General CPI vs previous month</p>
+      <p class="cpi-big"><span class="dash-skeleton" data-draw="kpi-latest" data-measure="mom_general" data-source="headline" data-field="latest" data-where="measure=mom_general">—</span><small>%</small></p>
+      <p class="cpi-delta" data-draw="kpi-dir" data-measure="mom_general">—</p>
+      <p class="cpi-delta-line"><span data-draw="kpi-change" data-measure="mom_general" data-source="headline" data-field="change" data-where="measure=mom_general">—</span> pp vs a year earlier</p>
+      <div class="cpi-spark" data-draw="spark" data-measure="mom_general" data-source="national"></div>
+    </article>
+    <article class="cpi-card cpi-kpi" id="kpi-mma">
+      <h3>12-month average</h3>
+      <p class="cpi-sub">Moving-average general inflation</p>
+      <p class="cpi-big"><span class="dash-skeleton" data-draw="kpi-latest" data-measure="mma_general" data-source="headline" data-field="latest" data-where="measure=mma_general">—</span><small>%</small></p>
+      <p class="cpi-delta" data-draw="kpi-dir" data-measure="mma_general">—</p>
+      <p class="cpi-delta-line"><span data-draw="kpi-change" data-measure="mma_general" data-source="headline" data-field="change" data-where="measure=mma_general">—</span> pp vs a year earlier</p>
+      <div class="cpi-spark" data-draw="spark" data-measure="mma_general" data-source="national"></div>
+    </article>
+  </section>
+
+  <section class="cpi-card cpi-section" id="explorer">
+    <div class="cpi-section-head">
+      <div>
+        <h2>Trend explorer</h2>
+        <p class="cpi-sub">Pick a measure, switch series on or off, choose a range, or drag across the strip below the chart to zoom.</p>
+      </div>
+    </div>
+    <div class="cpi-controls" role="toolbar" aria-label="Explorer controls">
+      <div class="cpi-seg" data-group="measure" aria-label="Measure">
+        <button type="button" data-val="yoy" aria-pressed="true">Year-on-year</button>
+        <button type="button" data-val="mom" aria-pressed="false">Month-on-month</button>
+        <button type="button" data-val="mma" aria-pressed="false">12-month average</button>
+      </div>
+      <div class="cpi-seg cpi-seg--toggles" data-group="series" aria-label="Series">
+        <button type="button" data-val="general" aria-pressed="true"><i class="cpi-key cpi-key--1"></i>General</button>
+        <button type="button" data-val="food" aria-pressed="true"><i class="cpi-key cpi-key--2"></i>Food</button>
+        <button type="button" data-val="nonfood" aria-pressed="true"><i class="cpi-key cpi-key--3"></i>Non-food</button>
+      </div>
+      <div class="cpi-seg" data-group="range" aria-label="Time range">
+        <button type="button" data-val="1" aria-pressed="false">1Y</button>
+        <button type="button" data-val="3" aria-pressed="false">3Y</button>
+        <button type="button" data-val="5" aria-pressed="false">5Y</button>
+        <button type="button" data-val="all" aria-pressed="true">All</button>
+      </div>
+      <label class="cpi-check"><input type="checkbox" data-ctl="events" checked> Context events</label>
+    </div>
+    <div class="cpi-chart cpi-chart--main dash-skeleton" data-draw="explorer" data-source="national" id="explorer-chart"></div>
+    <div class="cpi-chart cpi-chart--brush" data-draw="explorer-brush" data-source="national" id="explorer-brush"></div>
+    <div class="cpi-legend" aria-hidden="true">
+      <span><i class="cpi-key cpi-key--1"></i>General</span>
+      <span><i class="cpi-key cpi-key--2"></i>Food &amp; non-alcoholic beverages</span>
+      <span><i class="cpi-key cpi-key--3"></i>Non-food</span>
+      <span><i class="cpi-key cpi-key--event"></i>Context event (not ESS data)</span>
+    </div>
+    <div class="cpi-stats" data-draw="explorer-stats" data-source="national" id="explorer-stats"></div>
+  </section>
+
+  <section class="cpi-card cpi-section" id="calendar">
+    <div class="cpi-section-head">
+      <div>
+        <h2>Heat calendar</h2>
+        <p class="cpi-sub">Every month since September 2018 as a cell. Darker means faster price growth, and blue cells in the monthly view are months when prices fell.</p>
+      </div>
+      <select class="dash-select" data-ctl="heat" aria-label="Calendar measure">
+        <option value="yoy_general">General, year-on-year</option>
+        <option value="yoy_food">Food, year-on-year</option>
+        <option value="yoy_nonfood">Non-food, year-on-year</option>
+        <option value="mom_general">General, month-on-month</option>
+        <option value="mom_food">Food, month-on-month</option>
+        <option value="mom_nonfood">Non-food, month-on-month</option>
+        <option value="mma_general">General, 12-month average</option>
+      </select>
+    </div>
+    <div class="cpi-chart cpi-chart--heat dash-skeleton" data-draw="heat" data-source="national" id="heat-chart"></div>
+  </section>
+
+  <section class="cpi-card cpi-section" id="basket">
+    <div class="cpi-section-head">
+      <div>
+        <h2>What is driving prices</h2>
+        <p class="cpi-sub">Inflation for the CPI basket's main items in one month, grouped into food and non-food. The weight is each item's share of the basket. Press play to step through the months.</p>
+      </div>
+      <div class="cpi-seg" data-group="basketMetric" aria-label="Basket measure">
+        <button type="button" data-val="yoy" aria-pressed="true">Year-on-year</button>
+        <button type="button" data-val="mom" aria-pressed="false">Month-on-month</button>
+        <button type="button" data-val="contribution" aria-pressed="false">Contribution</button>
+      </div>
+    </div>
+    <div class="cpi-player">
+      <button type="button" class="cpi-play" data-play="basket" aria-label="Play through months">▶</button>
+      <input type="range" class="cpi-range" data-draw="basket-slider" data-source="items" aria-label="Basket month">
+      <span class="cpi-player-label" data-draw="basket-month">—</span>
+    </div>
+    <div class="cpi-chart cpi-chart--bars dash-skeleton" data-draw="basket" data-source="contrib" id="basket-chart"></div>
+    <p class="cpi-foot" id="basket-foot">Year-on-year is each item's price change over the previous 12 months. Item detail is published from August 2023.</p>
+  </section>
+
+  <section class="cpi-card cpi-section" id="regions">
+    <div class="cpi-section-head">
+      <div>
+        <h2>Inflation by region</h2>
+        <p class="cpi-sub">Year-on-year inflation in each region, worked out from ESS regional price indices. Pick a month with the slider or click a column in the grid.</p>
+      </div>
+      <div class="cpi-seg" data-group="regionMetric" aria-label="Regional measure">
+        <button type="button" data-val="general" aria-pressed="true">General</button>
+        <button type="button" data-val="food" aria-pressed="false">Food</button>
+        <button type="button" data-val="nonfood" aria-pressed="false">Non-food</button>
+      </div>
+    </div>
+    <div class="cpi-player">
+      <button type="button" class="cpi-play" data-play="region" aria-label="Play through months">▶</button>
+      <input type="range" class="cpi-range" data-draw="region-slider" data-source="regional_yoy" aria-label="Regional month">
+      <span class="cpi-player-label" data-draw="region-month">—</span>
+    </div>
+    <div class="cpi-split">
+      <div class="cpi-chart cpi-chart--bars dash-skeleton" data-draw="region-bars" data-source="regional_yoy" id="region-bars"></div>
+      <div class="cpi-chart cpi-chart--grid dash-skeleton" data-draw="region-grid" data-source="regional_yoy" id="region-grid"></div>
+    </div>
+    <p class="cpi-foot">The regional tables cover October 2019 to June 2023 (rates need 12 months of index history from October 2018). Later ESS bulletins publish national figures only. Tigray stops after 2019 because ESS did not collect prices there during the conflict.</p>
+  </section>
+
+  <section class="cpi-card cpi-section" id="groups">
+    <div class="cpi-section-head">
+      <div>
+        <h2>Spending groups</h2>
+        <p class="cpi-sub">How much more expensive each kind of spending has become since December 2016.</p>
+      </div>
+      <div class="cpi-seg" data-group="groupMode" aria-label="Group measure">
+        <button type="button" data-val="simple" aria-pressed="true">Simple</button>
+        <button type="button" data-val="yoy" aria-pressed="false">Yearly change %</button>
+        <button type="button" data-val="index" aria-pressed="false">Over time</button>
+      </div>
+    </div>
+    <div class="cpi-chips" data-draw="group-chips" data-source="groups" aria-label="Spending groups"></div>
+    <div class="cpi-simple" data-draw="groups-simple" data-source="groups" id="groups-simple"></div>
+    <div class="cpi-chart cpi-chart--main dash-skeleton" data-draw="groups" data-source="groups group_yoy" id="groups-chart"></div>
+    <p class="cpi-foot">Group indices come from the detailed ESS tables, published from October 2018 to June 2023.</p>
+  </section>
+
+  <section class="cpi-card cpi-section" id="purchasing">
+    <div class="cpi-section-head">
+      <div>
+        <h2>What is your Birr worth?</h2>
+        <p class="cpi-sub">Pick an amount and two months to see what the same shopping basket would cost, based on the general CPI.</p>
+      </div>
+    </div>
+    <div class="cpi-calc">
+      <label>Amount (Birr)<input type="number" class="cpi-input" data-ctl="amount" value="1000" min="1" step="50"></label>
+      <label>In<select class="dash-select" data-draw="pp-from" data-source="price_level" aria-label="From month"></select></label>
+      <label>Costs this much in<select class="dash-select" data-draw="pp-to" data-source="price_level" aria-label="To month"></select></label>
+    </div>
+    <div class="cpi-pp">
+      <p class="cpi-pp-result" data-draw="pp-result" data-source="price_level">—</p>
+      <p class="cpi-sub" data-draw="pp-note">—</p>
+    </div>
+    <div class="cpi-chart cpi-chart--level dash-skeleton" data-draw="pp-chart" data-source="price_level" id="pp-chart"></div>
+    <p class="cpi-foot">The price level is the ESS general index (December 2016 = 100) to September 2019, carried forward with each month's published year-on-year rate. It matches the published index to within 0.4%.</p>
+  </section>
+
+  <section class="cpi-card cpi-section" id="data">
+    <div class="cpi-section-head">
+      <div>
+        <h2>Monthly data</h2>
+        <p class="cpi-sub">National series, newest first, in % change. Download any dataset as CSV from Sources.</p>
+      </div>
+    </div>
+    <div class="cpi-table-wrap">
+      <table class="cpi-table" data-source="national" data-row-key="month">
+        <thead>
+          <tr>
+            <th data-field="month">Month</th>
+            <th data-field="yoy_general">General y/y</th>
+            <th data-field="yoy_food">Food y/y</th>
+            <th data-field="yoy_nonfood">Non-food y/y</th>
+            <th data-field="mom_general">General m/m</th>
+            <th data-field="mom_food">Food m/m</th>
+            <th data-field="mom_nonfood">Non-food m/m</th>
+            <th data-field="mma_general">General 12-mo avg</th>
+            <th data-field="mma_food">Food 12-mo avg</th>
+            <th data-field="mma_nonfood">Non-food 12-mo avg</th>
+          </tr>
+        </thead>
+        <tbody data-draw="table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="cpi-notes" id="notes">
+    <summary>Definitions, method and sources</summary>
+    <ul>
+      <li><b>Year-on-year inflation</b>: the % change in the CPI from the same month a year earlier. This is the headline rate.</li>
+      <li><b>Month-on-month</b>: the % change from the previous month. It reacts quickly but moves with the seasons.</li>
+      <li><b>12-month moving average</b>: the average CPI of the last 12 months against the 12 months before. It shows the longer-term trend.</li>
+      <li><b>Food</b> covers food and non-alcoholic beverages, about 54% of the basket. <b>Non-food</b> is everything else: housing and energy, clothing, transport, health, education and so on.</li>
+      <li><b>Dates</b>: ESS bulletins label months with the Ethiopian fiscal year (for example "October EFY2019"). Every month here is converted to the Gregorian calendar, so October EFY2019 = October 2026.</li>
+      <li><b>Source</b>: 77 monthly CPI publications from the Price page of the Ethiopian Statistics Service (ess.gov.et), October 2019 to October 2026. Each one carries 13 months of figures, so the series starts in September 2018. Where reports overlap, the newest figure is used.</li>
+      <li><b>Context events</b> on the trend chart are general background, not ESS data: first COVID-19 cases (Mar 2020), start of the northern conflict (Nov 2020), Russia–Ukraine war (Feb 2022), Birr moved to a market-based exchange rate (Jul 2024), CPI survey widened to 200 markets (Oct 2025).</li>
+    </ul>
+  </details>
+</div>
+    <div class="deck-bottom">
+      <span class="deck-live" aria-hidden="true">LATEST</span>
+      <div class="deck-ticker" aria-hidden="true"><div class="deck-ticker-track" id="deck-ticker"></div></div>
+      <div class="deck-hud">
+        <span id="deck-count"></span>
+        <button type="button" id="deck-prev" aria-label="Previous visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="deck-next" aria-label="Next visual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="local/d3.v7.min.js?v=1796837929"></script>
+<script src="local/dash-shim.js?v=1796837929"></script>
+<script src="dashboard/calcs.js?v=1796837929"></script>
+<script src="dashboard/charts.js?v=1796837929"></script>
+<script src="dashboard/app.js?v=1796837929"></script>
+<script src="local/deck.js?v=1796837929"></script>
+<script>
+  document.getElementById('theme-btn').addEventListener('click', () => {
+    const r = document.documentElement;
+    const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    r.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('cpi-theme', r.dataset.theme); } catch (e) {}
+    dash.redrawAll();
+  });
+  try { const t = localStorage.getItem('cpi-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</body>
+</html>
