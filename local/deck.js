@@ -287,12 +287,19 @@
   document.addEventListener('fullscreenchange', () => {
     fullBtn.querySelector('.tx').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
   });
-  const toggleSide = () => {
-    deck.classList.toggle('is-collapsed');
-    $('deck-collapse').setAttribute('aria-label', deck.classList.contains('is-collapsed') ? 'Expand sidebar' : 'Collapse sidebar');
-    setTimeout(() => dash.redrawAll(), 380);
+  const menuBtn = $('deck-menu');
+  const setSide = (open) => {
+    deck.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) (nav.querySelector('[aria-current="true"]') || $('deck-close')).focus({ preventScroll: true });
+    else if (document.activeElement && deck.querySelector('.deck-side').contains(document.activeElement)) menuBtn.focus({ preventScroll: true });
   };
-  $('deck-collapse').addEventListener('click', toggleSide);
+  const toggleSide = () => setSide(!deck.classList.contains('is-open'));
+  menuBtn.addEventListener('click', () => setSide(true));
+  $('deck-close').addEventListener('click', () => setSide(false));
+  $('deck-scrim').addEventListener('click', () => setSide(false));
+  nav.addEventListener('click', (ev) => { if (ev.target.closest('.deck-nav-item')) setSide(false); });
+  showBtn.addEventListener('click', () => { if (show.on) setSide(false); });
   $('deck-prev').addEventListener('click', () => step(-1));
   $('deck-next').addEventListener('click', () => step(1));
 
@@ -301,7 +308,8 @@
     const t = ev.target;
     if (t.closest && t.closest('input, select, textarea, [contenteditable]')) return;
     const k = ev.key;
-    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') step(1);
+    if (k === 'Escape' && deck.classList.contains('is-open')) setSide(false);
+    else if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown') step(1);
     else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') step(-1);
     else if (k === 'Home') go(SLIDES[0].id);
     else if (k === 'End') go(SLIDES[SLIDES.length - 1].id);
