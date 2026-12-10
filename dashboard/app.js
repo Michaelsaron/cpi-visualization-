@@ -3,7 +3,7 @@
   const S = (window.CPI = window.CPI || {
     measure: 'yoy', series: { general: true, food: true, nonfood: true }, range: 'all', domain: null, events: true,
     heat: 'yoy_general', basketMetric: 'yoy', basketIdx: null, regionMetric: 'general', regionIdx: null,
-    groupMode: 'simple', picks: ['Housing, Water, Electricity & Fuels', 'Transport', 'Health'], pickSlot: {},
+    groupMode: 'yoy', picks: ['Housing, Water, Electricity & Fuels', 'Transport', 'Health'], pickSlot: {},
     amount: 1000, ppFrom: null, ppTo: null, animated: {}, timers: {}, geom: null,
   });
   const color = (i) => dash.colors[i % dash.colors.length];

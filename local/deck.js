@@ -212,7 +212,7 @@
     },
     explorer(el) { if (show.on) cycle(el, 'measure', [[12500, 'mma'], [21000, 'yoy']], 'yoy'); },
     calendar(el) { later(5800, () => heatSpot(el, 2000)); },
-    groups(el) { if (show.on) { playMonths(el, 'group'); cycle(el, 'groupMode', [[24000, 'index'], [32000, 'yoy']], 'simple'); } },
+    groups(el) { if (show.on) { playMonths(el, 'group'); cycle(el, 'groupMode', [[24000, 'index'], [32000, 'simple']], 'yoy'); } },
     basket(el) { if (show.on) playMonths(el, 'basket'); },
     regions(el) { if (show.on) playMonths(el, 'region'); },
     purchasing() { sweepBirr(show.on ? 12000 : 8000); },
